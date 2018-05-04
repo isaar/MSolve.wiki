@@ -39,6 +39,33 @@ script:
   - dotnet build
   - dotnet test ISAAR.MSolve.Tests
 ```
+Αναλυτικά για κάθε μια από τις γραμμές του αρχείου έχουμε:
+```
+language: csharp
+```
+Στην πρώτη γραμμή ορίζεται η γλώσσα προγραμματισμού που χρησιμοποιείεται στο project.
+```
+dist: trusty
+```
+Εδώ ορίζεται το λειτουργικό που θα χρησιμοποιηθεί. Στην συγκρκριμένη περίπτωση Ubuntu.
+```
+mono: none
+dotnet: 2.0.0
+```
+Η έκδοση του mono ορίζεται ως none για να μπορούμε αν χρησιμποιήσουμε .NET Core στα project μας, ενώ η έκδοση του ορίζεται σε 2.0.0
+```
+branches:
+  only:
+    - develop
+```
+Στη συνέχεια ορίζουμε τα branches του github τα οποία θέλουμε να αναλύονται από το TRAVIS CI.
+```
+script:
+  - dotnet restore
+  - dotnet build
+  - dotnet test ISAAR.MSolve.Tests
+```
+Και τέλος ορίζονται οι τα βήματα που θα εκτελέσει το CI Tool. Στη συγκεκριμένη περίπτωση γίνεται restore των nugets,build του κώδικα και τέλος επιλέγεται ο φάκελος που περιέχει τα Tests που θα κάνουν validate τη λειτουργικότητα του κώδικα.
 
 Λεπτομερείς οδηγίες για τη συμπλήρωση του .yml αρχείου μπορείτε να βρείτε [εδώ](https://docs.travis-ci.com/user/languages/csharp/)
 
