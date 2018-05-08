@@ -71,3 +71,55 @@ script:
 
 ### Push
 Τελευταίο βήμα να ανέβει η αλλαγή του αρχείου μεσω git στο origin και έχει ολοκληρωθεί η σύνδεση Project με το πρώτο Continuous Integration tool.
+
+## AppVeyor
+Το AppVeyor είναι παρόμοιο σε λογική με το TRAVIS. Η βασική διαφορά τους είναι στο περιβάλλον που γίνεται το build της εφαρμογής. Ενώ στο TRAVIS το περιβάλλον μπορεί να επιλεγεί ανάμεσα σε linux και MacOS, το AppVeyor δουλέυει σε περιβάλλον windows. Συνεπώς με το συνδυασμό των δυο CI tool μπορούμε να ελέγξουμε οτι o κώδικας που αναπτύσσεται δουλεύει εξίσου καλά σε διαφορετικά περιβάλλοντα. Στη συνέχεια λοιπόν παρουσιάζουμε την διαδικασία ενσωμάτωσης:
+
+Μπαίνουμε στο site https://www.appveyor.com/
+
+![APPVEYOR-0](https://dl.dropboxusercontent.com/s/ji1a055rs6xozba/AppVeyor0.PNG?dl=0)
+
+Στο επάνω δεξιά τμήμα της οθόνης εμφανίζεται η επιλογή _**Sign In**_ την οποία και κλικάρουμε.Μεταφερόμαστε έτσι στην επόμενη οθόνη 
+
+![APPVEYOR-1](https://dl.dropboxusercontent.com/s/vgiqju5qixtekmc/AppVeyor1.PNG?dl=0)
+
+Εδώ επιλέγουμε κάποιο από τα διαθέσιμα εργαλεία version control που χρησιμοποιούμε ήδη για να κάνουμε login. Στην περίπτωση μας το Github. Στην επόμενη οθόνη, θα προσθέσουμε το project που θα αναλυθεί από το AppVeyor.
+
+![APPVEYOR-2](https://dl.dropboxusercontent.com/s/0jy9ua8e3l06v6u/AppVeyor2.PNG?dl=0)
+
+Κάνουμε κλικ στην επιλογή new project οπότε και μεταφερόμαστε σε μια οθόνη αναζήτησης που εμφανίζονται τα open-source project από το github.
+
+![APPVEYOR-3](https://dl.dropboxusercontent.com/s/jbg2jy4q4y4hcah/AppVeyor3.PNG?dl=0)
+
+Επιλέγουμε το project μας κάνοντας κλικ, εδώ στην περίπτωσή μας το project ΜSolve. Οπότε είμαστε έτοιμοι να προσθέσουμε το αρχείο yml στο επόμενο commit και να το ανεβάσουμε για να αρχίσει η λειτουργία και του ApppVeyor.
+
+### Αρχείο YML
+Επόμενο βήμα στην διαδικασία είναι να προσθέσουμε το configuration file. Στην περίπτωση του MSolve το αρχείο αυτό θα μπορούσε να είναι το ακόλουθο:
+
+```
+version: '1.0.{build}'
+configuration: Release
+image: Visual Studio 2017
+branches:
+  only: 
+    - develop
+clone_folder: C:\Users\user\Source\Repos\MSolve
+shallow_clone: true
+cache:
+  - packages
+install:
+  - dotnet restore --packages packages 
+before_build:
+- ps: >-
+    nuget restore
+matrix:
+  fast_finish: true
+build:
+  project: ISAAR.MSolve.sln
+  parallel: true
+  verbosity: detailed
+```
+Λεπτομερείς οδηγίες για τη συμπλήρωση του .yml αρχείου μπορείτε να βρείτε [εδώ](https://www.appveyor.com/docs/build-configuration/#configuring-build)
+
+### Push
+Τελευταίο βήμα να ανέβει η αλλαγή του αρχείου μεσω git στο origin και έχει ολοκληρωθεί η σύνδεση Project με το AppVeyor.
