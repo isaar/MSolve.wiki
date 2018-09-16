@@ -5,3 +5,6 @@ Welcome to the MSolve wiki!
 
 # Οδηγίες για Continuous Integration 
 Δείτε [εδώ](https://github.com/isaar/MSolve/wiki/Continuous-Integration---CI)
+
+# Installation of linear algebra library and its dependencies
+See [here](https://github.com/isaar/MSolve/wiki/Installation-of-linear-algebra-library)
