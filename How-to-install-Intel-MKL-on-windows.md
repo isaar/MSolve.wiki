@@ -19,7 +19,7 @@ The executable that will use the dlls is ISAAR.MSolve.LinearAlgebra.Tests.dll (w
 
    2. Add the paths of these directories to your PATH environmental variable.
       * Search how to open Advanced system settings on Google. For me (win10 64bit, english), I need to open Control Panel\All Control Panel Items\System and choose Advanced system settings from the left column.
-      * In the new System Properties window, click on Environmental Variables.
+      * In the new System Properties window, go to tab Advanced and click on Environmental Variables.
       * In the new Environmental Variables window, there are 2 PATH (or "Path") variables, 1 for the current user and 1 for the whole system. Choose one and click on Edit.
       * In the new Edit environmental variable window, for each of the 3 MKL directories, click on New and copy paste its path.
       * Continuing the previous example, the paths that need to be pasted are:
