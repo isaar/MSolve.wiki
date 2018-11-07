@@ -28,7 +28,9 @@ The executable that will use the dlls is ISAAR.MSolve.LinearAlgebra.Tests.dll (w
          3. C:\Program Files (x86)\IntelSWTools\compilers_and_libraries_2018.2.185\windows\redist\intel64_win\tbb\vc_mt
       * In previous Windows OS, the Environmental Variables window is not as neat. You must write the paths you want at the end of the long PATH string. To separate them use the ; symbol.
       * Confirm your changes by clicking OK to exit all these windows.
+      * Restart Visual Studio.
       * This approach does not require any extra disc space. The PATH variable is available to all MSolve projects and other programs you might write or download. However it will cause cluttering of the PATH variable and maybe conflicts if you add the dll directories of various versions of Intel MKL (e.g. for x86 and x64 builds).
+
 
 
 
